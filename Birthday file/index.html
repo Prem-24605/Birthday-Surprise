@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Surprise</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Pacifico&family=Dancing+Script:wght@600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+      font-family: 'Fredoka', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Falling Petals Background */
+    .petals-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      background: #ffffff;
+      border-radius: 15px 0 15px 0;
+      opacity: 0.7;
+      animation: petalFall 8s linear infinite;
+    }
+
+    @keyframes petalFall {
+      0% {
+        transform: translateY(-10vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      10% { opacity: 0.8; }
+      100% {
+        transform: translateY(105vh) rotate(360deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* Falling Hearts for Last Screen */
+    .hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      transform: rotate(-45deg);
+      opacity: 0.8;
+      animation: heartFall 7s linear infinite;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: inherit;
+    }
+
+    .heart::before {
+      top: -8px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 8px;
+      top: 0;
+    }
+
+    @keyframes heartFall {
+      0% {
+        transform: translateY(-50px) rotate(-45deg) scale(0.6);
+        opacity: 0;
+      }
+      15% { opacity: 0.85; }
+      100% {
+        transform: translateY(105vh) rotate(135deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Screens Container Layering */
+    .screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 100vh;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 5;
+      transition: opacity 0.8s ease;
+      padding: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ==========================================
+       INTRO SCREEN
+       ========================================== */
+    .intro-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 40px 30px;
+      border-radius: 24px;
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      max-width: 90%;
+      width: 420px;
+      text-align: center;
+    }
+
+    .cartoon-pointer {
+      font-size: clamp(2.5rem, 5vw, 3.5rem);
+      margin-bottom: 10px;
+      animation: bouncePointer 1.2s infinite ease-in-out alternate;
+    }
+
+    @keyframes bouncePointer {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(12px) scale(1.08); }
+    }
+
+    .start-tap-btn {
+      padding: 16px 36px;
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #f48fb1 0%, #312e49 100%);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(49, 46, 73, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: pulseBtn 2s infinite;
+    }
+
+    .start-tap-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 8px 25px rgba(49, 46, 73, 0.35);
+    }
+
+    @keyframes pulseBtn {
+      0% { box-shadow: 0 0 0 0 rgba(244, 143, 177, 0.6); }
+      70% { box-shadow: 0 0 0 16px rgba(244, 143, 177, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 143, 177, 0); }
+    }
+
+    /* ==========================================
+       SCENE 1: CAKE ANIMATION
+       ========================================== */
+    .cake-stage {
+      position: relative;
+      width: min(320px, 85vw);
+      height: min(320px, 85vw);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      margin-bottom: 10px;
+    }
+
+    @keyframes dropSquish {
+      0% {
+        transform: translateY(-600px) scaleY(1.2) scaleX(0.9);
+        opacity: 0;
+      }
+      65% {
+        transform: translateY(0) scaleY(0.85) scaleX(1.1);
+        opacity: 1;
+      }
+      80% {
+        transform: translateY(-8px) scaleY(1.03) scaleX(0.97);
+      }
+      100% {
+        transform: translateY(0) scaleY(1) scaleX(1);
+        opacity: 1;
+      }
+    }
+
+    .cake-part {
+      opacity: 0;
+      animation: dropSquish 0.8s cubic-bezier(0.2, 0.8, 0.25, 1) forwards;
+      position: relative;
+    }
+
+    .cake-part.paused {
+      animation-play-state: paused !important;
+    }
+
+    .cake-slice {
+      width: 100%;
+      max-width: 250px;
+      height: 40px;
+      background: linear-gradient(180deg, #b07d62 0%, #8d5b4c 100%);
+      border-radius: 11%;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.2), 0 3px 6px rgba(0,0,0,0.15);
+      margin-bottom: -3px;
+    }
+
+    .slice-1 { animation-delay: 0.2s; z-index: 1; }
+    .slice-2 { animation-delay: 1.8s; z-index: 3; }
+    .slice-3 { animation-delay: 3.4s; z-index: 5; }
+
+    .choco-pour-layer {
+      width: 98%;
+      max-width: 246px;
+      height: 18px;
+      background: linear-gradient(180deg, #4a2c11 0%, #321c09 100%);
+      border-radius: 6%;
+      margin-bottom: -3px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+    }
+
+    .choco-1 { animation-delay: 1.0s; z-index: 2; }
+    .choco-2 { animation-delay: 2.6s; z-index: 4; }
+
+    .melting-cream-top {
+      width: 101%;
+      max-width: 252px;
+      height: 28px;
+      background: #ffffff;
+      border-radius: 16px 16px 6% 6%;
+      margin-bottom: -4px;
+      z-index: 6;
+      animation-delay: 4.2s;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.12);
+      position: relative;
+    }
+
+    .melting-cream-top::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 4%;
+      width: 92%;
+      height: 14px;
+      background: #ffffff;
+      border-radius: 0 0 10px 10px;
+      clip-path: polygon(
+        0% 0%, 100% 0%, 
+        100% 40%, 92% 100%, 85% 30%, 
+        75% 85%, 65% 20%, 50% 95%, 
+        38% 30%, 25% 90%, 12% 20%, 0% 60%
+      );
+    }
+
+    .candle-container {
+      width: 14px;
+      height: 48px;
+      background: repeating-linear-gradient(45deg, #ff4b4b, #ff4b4b 6px, #ffffff 6px, #ffffff 12px);
+      border-radius: 4px;
+      margin-bottom: -2px;
+      z-index: 7;
+      animation-delay: 5.0s;
+      position: relative;
+    }
+
+    .candle-wick {
+      position: absolute;
+      top: -6px;
+      left: 6px;
+      width: 2px;
+      height: 6px;
+      background: #222;
+    }
+
+    .candle-flame {
+      position: absolute;
+      top: -22px;
+      left: -2px;
+      width: 18px;
+      height: 22px;
+      background: #ffb703;
+      border-radius: 50% 50% 20% 20%;
+      box-shadow: 0 0 12px #ffb703, 0 0 22px #fb8500;
+      opacity: 0;
+      animation: flameIgnite 0.4s ease forwards;
+      animation-delay: 5.7s;
+    }
+
+    .candle-flame.paused {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes flameIgnite {
+      to { opacity: 1; }
+    }
+
+    .wish-text {
+      font-size: clamp(1.3rem, 4vw, 1.8rem);
+      color: #ffffff;
+      font-family: 'Pacifico', cursive;
+      margin-top: 15px;
+      text-align: center;
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards;
+      animation-delay: 5.9s;
+    }
+
+    .wish-text.paused {
+      animation-play-state: paused !important;
+    }
+
+    .surprise-btn {
+      margin-top: 20px;
+      padding: 12px 32px;
+      font-size: clamp(0.95rem, 2vw, 1.1rem);
+      font-weight: 700;
+      color: #312e49;
+      background: #ffffff;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+      transition: transform 0.2s, background-color 0.2s;
+      opacity: 0;
+      animation: fadeIn 0.8s ease forwards;
+      animation-delay: 6.3s;
+    }
+
+    .surprise-btn.paused {
+      animation-play-state: paused !important;
+    }
+
+    .surprise-btn:hover {
+      transform: scale(1.06);
+      background-color: #fff0f3;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+
+    /* ==========================================
+       SCENE 2: GIFT BOX
+       ========================================== */
+    .gift-container {
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+      transform: scale(min(1, 80vw / 240px));
+    }
+
+    .pink-gift-bow {
+      position: relative;
+      width: 160px;
+      height: 80px;
+      margin-bottom: -18px;
+      z-index: 4;
+      transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
+    }
+
+    .bow-center-knot {
+      position: absolute;
+      top: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 26px;
+      background: #312e49;
+      border-radius: 6px;
+      z-index: 5;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+    }
+
+    .bow-loop-l, .bow-loop-r {
+      position: absolute;
+      width: 68px;
+      height: 52px;
+      border: 10px solid #312e49;
+      background: transparent;
+      border-radius: 50% 50% 12% 50%;
+      top: 6px;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.2);
+    }
+
+    .bow-loop-l { left: 8px; transform: rotate(20deg); }
+    .bow-loop-r { right: 8px; transform: rotate(-20deg) scaleX(-1); }
+
+    .bow-tail-l, .bow-tail-r {
+      position: absolute;
+      width: 16px;
+      height: 48px;
+      background: #312e49;
+      top: 40px;
+      border-radius: 2px;
+    }
+    .bow-tail-l { left: 45px; transform: rotate(25deg); }
+    .bow-tail-r { right: 45px; transform: rotate(-25deg); }
+
+    .pink-gift-lid {
+      position: relative;
+      width: 240px;
+      height: 48px;
+      background-color: #f7a2b8;
+      border-radius: 4px;
+      z-index: 3;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.8s ease;
+    }
+
+    .pink-gift-lid::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 100%;
+      background-color: #312e49;
+    }
+
+    .pink-gift-body {
+      width: 226px;
+      height: 160px;
+      background-color: #fca8be;
+      border-radius: 0 0 4px 4px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .pink-gift-body::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 36px;
+      height: 100%;
+      background-color: #312e49;
+    }
+
+    .gift-container.open .pink-gift-lid,
+    .gift-container.open .pink-gift-bow {
+      transform: translateY(-200px) rotate(-15deg);
+      opacity: 0;
+    }
+
+    /* ==========================================
+       SCENE 3: MEMORIES, CELEBRATION & LETTER
+       ========================================== */
+    .celebration-view {
+      background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+      padding: 15px;
+      justify-content: flex-start;
+      padding-top: 20px;
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    .balloon-cluster {
+      position: absolute;
+      width: clamp(90px, 15vw, 140px);
+      height: clamp(140px, 22vw, 220px);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .cluster-left { top: 2%; left: 1%; }
+    .cluster-right { top: 2%; right: 1%; }
+
+    .single-balloon-wrap {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: balloonFloat 4s ease-in-out infinite alternate;
+    }
+
+    .real-balloon {
+      width: clamp(35px, 6vw, 50px);
+      height: clamp(45px, 7.5vw, 62px);
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      box-shadow: inset -5px -6px 10px rgba(0,0,0,0.15), inset 6px 6px 10px rgba(255,255,255,0.6);
+      position: relative;
+    }
+
+    .real-balloon::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-left: 4px solid transparent;
+      border-right: 4px solid transparent;
+      border-bottom: 5px solid rgba(0,0,0,0.25);
+    }
+
+    .balloon-string-line {
+      width: 2px;
+      height: clamp(50px, 10vw, 90px);
+      background: linear-gradient(180deg, #312e49 0%, rgba(49,46,73,0.3) 100%);
+      border-radius: 1px;
+      transform-origin: top center;
+      margin-top: 2px;
+    }
+
+    .b-wrap-1 { left: 0px; top: 0px; animation-delay: 0s; }
+    .b-wrap-1 .real-balloon { background: #f7a8b8; }
+
+    .b-wrap-2 { left: clamp(25px, 4vw, 42px); top: -20px; animation-delay: 0.8s; }
+    .b-wrap-2 .real-balloon { background: #f48fb1; }
+
+    .b-wrap-3 { left: clamp(50px, 8vw, 80px); top: 15px; animation-delay: 1.5s; }
+    .b-wrap-3 .real-balloon { background: #312e49; }
+
+    @keyframes balloonFloat {
+      0% { transform: translateY(0px) rotate(-2deg); }
+      100% { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    .main-name-title {
+      font-size: clamp(1.5rem, 4.5vw, 2.2rem);
+      color: #312e49;
+      font-family: 'Pacifico', cursive;
+      margin-top: 20px;
+      margin-bottom: 15px;
+      text-align: center;
+      text-shadow: 2px 2px 0px #fff;
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      padding: 0 10px;
+    }
+
+    /* Gallery Flexbox with Cable */
+    .gallery-rope-area {
+      position: relative;
+      width: 100%;
+      max-width: 840px;
+      margin: 0 auto;
+      z-index: 6;
+      display: flex;
+      justify-content: space-evenly;
+      align-items: flex-start;
+      padding: 45px 10px 20px 10px;
+      flex-wrap: nowrap;
+    }
+
+    .svg-rope {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    /* Dynamic Polaroid Frame CSS */
+    .photo-clip-frame {
+      position: relative;
+      width: calc(18% - 6px);
+      max-width: 140px;
+      min-width: 62px;
+      background: #ffffff;
+      padding: 6px 6px 20px 6px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+      border-radius: 4px;
+      transform-origin: top center;
+      transition: transform 0.3s ease;
+      z-index: 3;
+      height: auto; /* Dynamic frame height based on image size */
+    }
+
+    .photo-clip-frame:hover {
+      transform: scale(1.15) rotate(0deg) !important;
+      z-index: 10;
+    }
+
+    .photo-clip-frame::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: clamp(8px, 1.5vw, 12px);
+      height: clamp(12px, 2vw, 16px);
+      background: #d4a373;
+      border: 1px solid #bc6c25;
+      border-radius: 2px;
+      z-index: 5;
+    }
+
+    .photo-slot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f1f1f1;
+      border: 1px dashed #ccc;
+      overflow: hidden;
+      width: 100%;
+      height: auto;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .f-1 { transform: translateY(0px) rotate(-6deg); }
+    .f-2 { transform: translateY(18px) rotate(4deg); }
+    .f-3 { transform: translateY(28px) rotate(-3deg); }
+    .f-4 { transform: translateY(18px) rotate(5deg); }
+    .f-5 { transform: translateY(0px) rotate(-5deg); }
+
+    /* ==========================================
+       VINTAGE ENVELOPE & LETTER SECTION
+       ========================================== */
+    .envelope-section {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 85px; 
+      padding-bottom: 50px;
+      z-index: 8;
+    }
+
+    .envelope-hint {
+      font-size: clamp(0.85rem, 2vw, 1rem);
+      color: #5c3d46;
+      margin-bottom: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-align: center;
+      animation: pulseHint 1.5s infinite alternate;
+    }
+
+    @keyframes pulseHint {
+      0% { opacity: 0.6; transform: translateY(0); }
+      100% { opacity: 1; transform: translateY(-3px); }
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: min(280px, 80vw);
+      height: min(180px, 51.4vw);
+      background: #e2c092;
+      background-image: radial-gradient(#d3a973 15%, transparent 16%);
+      background-size: 8px 8px;
+      border-radius: 6px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.18), inset 0 0 40px rgba(139, 90, 43, 0.2);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      overflow: hidden;
+      border: 1px solid #c49a62;
+    }
+
+    .envelope-wrapper:hover {
+      transform: scale(1.04);
+    }
+
+    /* Flaps of Envelope */
+    .env-top-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: min(140px, 40vw) solid transparent;
+      border-right: min(140px, 40vw) solid transparent;
+      border-top: min(100px, 28.5vw) solid #d3a771;
+      transform-origin: top center;
+      transition: transform 0.6s ease, border-top-color 0.6s ease;
+      z-index: 4;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+    }
+
+    .env-left-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-top: min(90px, 25.7vw) solid transparent;
+      border-bottom: min(90px, 25.7vw) solid transparent;
+      border-left: min(145px, 41.4vw) solid #dcb27b;
+      z-index: 2;
+    }
+
+    .env-right-flap {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-top: min(90px, 25.7vw) solid transparent;
+      border-bottom: min(90px, 25.7vw) solid transparent;
+      border-right: min(145px, 41.4vw) solid #dcb27b;
+      z-index: 2;
+    }
+
+    .env-bottom-flap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-left: min(140px, 40vw) solid transparent;
+      border-right: min(140px, 40vw) solid transparent;
+      border-bottom: min(100px, 28.5vw) solid #cfa26b;
+      z-index: 3;
+    }
+
+    /* Wax Seal Stamp */
+    .wax-seal {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: clamp(38px, 10vw, 48px);
+      height: clamp(38px, 10vw, 48px);
+      background: radial-gradient(circle at 30% 30%, #b31217, #700609);
+      border-radius: 50%;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3), inset 0 2px 4px rgba(255,255,255,0.25);
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f7d08a;
+      font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+      border: 2px dashed #8b0a0e;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+
+    .envelope-wrapper.open .env-top-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      transform: translate(-50%, -50%) scale(1.5);
+      opacity: 0;
+    }
+
+    /* Envelope Top Floating Sunflower Accent */
+    .env-sunflower-accent {
+      position: absolute;
+      top: -38px;
+      z-index: 10;
+      width: 65px;
+      height: 65px;
+      pointer-events: none;
+      filter: drop-shadow(0 4px 8px rgba(0,0,0,0.15));
+      animation: floatEnvelopeFlower 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatEnvelopeFlower {
+      0% { transform: translateY(0) rotate(-5deg); }
+      100% { transform: translateY(-6px) rotate(5deg); }
+    }
+
+    /* ==========================================
+       LETTER OVERLAY MODAL & DYNAMIC SUNFLOWERS
+       ========================================== */
+    .letter-modal-backdrop {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.5s ease;
+      padding: 15px;
+    }
+
+    .letter-modal-backdrop.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .letter-container-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      max-width: 800px;
+    }
+
+    /* Dynamic SVG Sunflower Components */
+    .sunflower-component {
+      position: absolute;
+      top: 50%;
+      width: clamp(70px, 15vw, 130px);
+      height: clamp(100px, 20vw, 180px);
+      z-index: 105;
+      pointer-events: none;
+    }
+
+    .sunflower-svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0px 8px 12px rgba(0, 0, 0, 0.2));
+    }
+
+    .sunflower-left {
+      left: -15px;
+      transform: translateY(-50%) rotate(-12deg);
+      animation: floatSunflowerL 3.5s ease-in-out infinite alternate;
+    }
+
+    .sunflower-right {
+      right: -15px;
+      transform: translateY(-50%) rotate(12deg) scaleX(-1);
+      animation: floatSunflowerR 3.5s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatSunflowerL {
+      0% { transform: translateY(-50%) rotate(-12deg); }
+      100% { transform: translateY(-55%) rotate(-6deg); }
+    }
+
+    @keyframes floatSunflowerR {
+      0% { transform: translateY(-50%) rotate(12deg) scaleX(-1); }
+      100% { transform: translateY(-55%) rotate(6deg) scaleX(-1); }
+    }
+
+    /* Handwritten Letter Page */
+    .letter-paper {
+      background: #fdfaf1;
+      background-image: linear-gradient(#e8dfce 1px, transparent 1px);
+      background-size: 100% 28px;
+      width: 100%;
+      max-width: 500px;
+      padding: clamp(25px, 5vw, 40px) clamp(20px, 4vw, 35px);
+      border-radius: 12px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.25), inset 0 0 30px rgba(212, 185, 150, 0.3);
+      border: 1px solid #e0d0b8;
+      position: relative;
+      z-index: 102;
+      transform: scale(0.8) translateY(30px);
+      transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .letter-modal-backdrop.active .letter-paper {
+      transform: scale(1) translateY(0);
+    }
+
+    .letter-close-btn {
+      position: absolute;
+      top: 12px;
+      right: 15px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #8c6b58;
+      transition: color 0.2s;
+    }
+
+    .letter-close-btn:hover {
+      color: #312e49;
+    }
+
+    .letter-content {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.25rem, 3.2vw, 1.55rem);
+      line-height: 28px;
+      color: #4a3525;
+      text-align: left;
+    }
+
+    .letter-content h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.4rem, 4vw, 1.8rem);
+      color: #8c3b52;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    .letter-signature {
+      margin-top: 20px;
+      text-align: right;
+      font-weight: bold;
+      font-size: clamp(1.3rem, 3.5vw, 1.6rem);
+      color: #8c3b52;
+    }
+
+    /* RESPONSIVE LAYOUT BREAKPOINTS (Mobile, Tablet, Laptop, Desktop) */
+    @media (max-width: 600px) {
+      .sunflower-left { left: -25px; }
+      .sunflower-right { right: -25px; }
+      .photo-clip-frame { padding-bottom: 12px; }
+      .envelope-section { margin-top: 60px; }
+    }
+
+    @media (min-width: 1200px) {
+      .gallery-rope-area { max-width: 950px; }
+      .photo-clip-frame { max-width: 160px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Audio Element (Path updated to music folder) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="music/music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Persistent Falling Petals Container -->
+  <div class="petals-container" id="petalsContainer"></div>
+
+  <!-- INTRO SCREEN: TAP TO START -->
+  <div id="scene-intro" class="screen">
+    <div class="intro-box">
+      <div class="cartoon-pointer">👇</div>
+      <button class="start-tap-btn" onclick="startSurprise()">Tap to Open 🎁</button>
+    </div>
+  </div>
+
+  <!-- SCENE 1: ANIMATED CAKE -->
+  <div id="scene-cake" class="screen hidden">
+    <div class="cake-stage">
+      <div class="candle-container cake-part paused">
+        <div class="candle-wick"></div>
+        <div class="candle-flame paused"></div>
+      </div>
+      <div class="melting-cream-top cake-part paused"></div>
+      <div class="cake-slice slice-3 cake-part paused"></div>
+      <div class="choco-pour-layer choco-2 cake-part paused"></div>
+      <div class="cake-slice slice-2 cake-part paused"></div>
+      <div class="choco-pour-layer choco-1 cake-part paused"></div>
+      <div class="cake-slice slice-1 cake-part paused"></div>
+    </div>
+
+    <div class="wish-text paused">✨🌸 Happy Birthday Sakshi! 🌸✨</div>
+    <button class="surprise-btn paused" onclick="showGiftScene()">Surprise Box 🎁</button>
+  </div>
+
+  <!-- SCENE 2: GIFT BOX -->
+  <div id="scene-gift" class="screen hidden">
+    <div class="gift-container" id="giftBox" onclick="openGiftBox()">
+      <div class="pink-gift-bow">
+        <div class="bow-center-knot"></div>
+        <div class="bow-loop-l"></div>
+        <div class="bow-loop-r"></div>
+        <div class="bow-tail-l"></div>
+        <div class="bow-tail-r"></div>
+      </div>
+      <div class="pink-gift-lid"></div>
+      <div class="pink-gift-body"></div>
+    </div>
+  </div>
+
+  <!-- SCENE 3: MEMORIES, BALLOONS & ENVELOPE LETTER -->
+  <div id="scene-memories" class="screen hidden celebration-view">
+    
+    <!-- Hearts Container -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Left Balloon Cluster -->
+    <div class="balloon-cluster cluster-left">
+      <div class="single-balloon-wrap b-wrap-1">
+        <div class="real-balloon"></div>
+        <div class="balloon-string-line"></div>
+      </div>
+      <div class="single-balloon-wrap b-wrap-2">
+        <div class="real-balloon"></div>
+        <div class="balloon-string-line"></div>
+      </div>
+      <div class="single-balloon-wrap b-wrap-3">
+        <div class="real-balloon"></div>
+        <div class="balloon-string-line"></div>
+      </div>
+    </div>
+
+    <!-- Right Balloon Cluster -->
+    <div class="balloon-cluster cluster-right">
+      <div class="single-balloon-wrap b-wrap-1">
+        <div class="real-balloon"></div>
+        <div class="balloon-string-line"></div>
+      </div>
+      <div class="single-balloon-wrap b-wrap-2">
+        <div class="real-balloon"></div>
+        <div class="balloon-string-line"></div>
+      </div>
+      <div class="single-balloon-wrap b-wrap-3">
+        <div class="real-balloon"></div>
+        <div class="balloon-string-line"></div>
+      </div>
+    </div>
+
+    <!-- Main Title -->
+    <h1 class="main-name-title">💖✨ Happy Birthday Sakshi! ✨💖</h1>
+
+    <!-- Photo Hanging Rope Area (Image paths updated to photos folder) -->
+    <div class="gallery-rope-area">
+      <svg class="svg-rope" viewBox="0 0 800 120" preserveAspectRatio="none">
+        <path d="M 10,20 Q 400,120 790,20" stroke="#8d6e63" stroke-width="4" fill="none" stroke-dasharray="7,4" />
+      </svg>
+
+      <div class="photo-clip-frame f-1"><div class="photo-slot"><img src="photos/pic1.jpeg" alt="Memory 1"></div></div>
+      <div class="photo-clip-frame f-2"><div class="photo-slot"><img src="photos/pic2.jpeg" alt="Memory 2"></div></div>
+      <div class="photo-clip-frame f-3"><div class="photo-slot"><img src="photos/pic3.jpeg" alt="Memory 3"></div></div>
+      <div class="photo-clip-frame f-4"><div class="photo-slot"><img src="photos/pic4.jpeg" alt="Memory 4"></div></div>
+      <div class="photo-clip-frame f-5"><div class="photo-slot"><img src="photos/pic5.jpeg" alt="Memory 5"></div></div>
+    </div>
+
+    <!-- Vintage Envelope Section -->
+    <div class="envelope-section">
+      <!-- Floating Sunflower Accent above envelope -->
+      <div class="env-sunflower-accent">
+        <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <g fill="#FFC107" stroke="#FFA000" stroke-width="1.5">
+            <ellipse cx="100" cy="40" rx="10" ry="30" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(30 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(60 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(90 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(120 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(150 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(180 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(210 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(240 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(270 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(300 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(330 100 100)" />
+          </g>
+          <g fill="#FFD54F">
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(15 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(45 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(75 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(105 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(135 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(165 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(195 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(225 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(255 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(285 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(315 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(345 100 100)" />
+          </g>
+          <circle cx="100" cy="100" r="35" fill="#5D4037" stroke="#3E2723" stroke-width="3" />
+          <circle cx="100" cy="100" r="28" fill="#4E342E" stroke-dasharray="4,3" stroke="#8D6E63" stroke-width="2" />
+        </svg>
+      </div>
+
+      <div class="envelope-hint">✨ Tap the seal to open your letter ✨</div>
+      <div class="envelope-wrapper" id="envelope" onclick="openLetter()">
+        <div class="env-top-flap"></div>
+        <div class="env-left-flap"></div>
+        <div class="env-right-flap"></div>
+        <div class="env-bottom-flap"></div>
+        <div class="wax-seal">❤️</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Open Letter Modal with Dynamic SVG Sunflowers -->
+  <div class="letter-modal-backdrop" id="letterModal">
+    <div class="letter-container-wrap">
+      
+      <!-- Left Dynamic Sunflower SVG -->
+      <div class="sunflower-component sunflower-left">
+        <svg class="sunflower-svg" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+          <path d="M100 120 Q95 170 100 240" stroke="#4CAF50" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M100 160 Q65 150 50 135 Q75 130 100 160" fill="#388E3C"/>
+          <path d="M100 180 Q135 170 150 155 Q125 150 100 180" fill="#388E3C"/>
+          <g fill="#FFC107" stroke="#FFA000" stroke-width="1.5">
+            <ellipse cx="100" cy="40" rx="10" ry="30" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(30 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(60 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(90 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(120 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(150 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(180 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(210 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(240 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(270 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(300 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(330 100 100)" />
+          </g>
+          <g fill="#FFD54F">
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(15 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(45 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(75 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(105 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(135 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(165 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(195 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(225 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(255 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(285 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(315 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(345 100 100)" />
+          </g>
+          <circle cx="100" cy="100" r="35" fill="#5D4037" stroke="#3E2723" stroke-width="3" />
+          <circle cx="100" cy="100" r="28" fill="#4E342E" stroke-dasharray="4,3" stroke="#8D6E63" stroke-width="2" />
+        </svg>
+      </div>
+
+      <!-- Handwritten Parchment Letter -->
+      <div class="letter-paper">
+        <button class="letter-close-btn" onclick="closeLetter()">✖</button>
+        <div class="letter-content">
+          <h2>Dear Sakshi,</h2>
+          <p>
+            On your special day, I wanted to send you a little extra magic! 🌸✨ <br><br>
+            May your year ahead be filled with as much joy, warmth, and laughter as you bring to everyone around you. Thank you for all the beautiful memories we've shared so far—here’s to making so many more!
+          </p>
+          <div class="letter-signature">
+            With love & best wishes, ❤️
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Dynamic Sunflower SVG -->
+      <div class="sunflower-component sunflower-right">
+        <svg class="sunflower-svg" viewBox="0 0 200 240" xmlns="http://www.w3.org/2000/svg">
+          <path d="M100 120 Q95 170 100 240" stroke="#4CAF50" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M100 160 Q65 150 50 135 Q75 130 100 160" fill="#388E3C"/>
+          <path d="M100 180 Q135 170 150 155 Q125 150 100 180" fill="#388E3C"/>
+          <g fill="#FFC107" stroke="#FFA000" stroke-width="1.5">
+            <ellipse cx="100" cy="40" rx="10" ry="30" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(30 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(60 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(90 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(120 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(150 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(180 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(210 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(240 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(270 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(300 100 100)" />
+            <ellipse cx="100" cy="40" rx="10" ry="30" transform="rotate(330 100 100)" />
+          </g>
+          <g fill="#FFD54F">
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(15 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(45 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(75 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(105 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(135 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(165 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(195 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(225 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(255 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(285 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(315 100 100)" />
+            <ellipse cx="100" cy="50" rx="7" ry="22" transform="rotate(345 100 100)" />
+          </g>
+          <circle cx="100" cy="100" r="35" fill="#5D4037" stroke="#3E2723" stroke-width="3" />
+          <circle cx="100" cy="100" r="28" fill="#4E342E" stroke-dasharray="4,3" stroke="#8D6E63" stroke-width="2" />
+        </svg>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    const themeColors = ['#ffffff', '#ffccd5', '#f8bbd0', '#f48fb1', '#ffc107'];
+
+    // Generate Background Falling Petals
+    const petalsContainer = document.getElementById('petalsContainer');
+    for (let i = 0; i < 35; i++) {
+      const petal = document.createElement('div');
+      petal.className = 'petal';
+      const size = Math.random() * 12 + 10;
+      petal.style.width = `${size}px`;
+      petal.style.height = `${size * 1.3}px`;
+      petal.style.left = `${Math.random() * 100}%`;
+      petal.style.backgroundColor = themeColors[Math.floor(Math.random() * themeColors.length)];
+      petal.style.animationDelay = `${Math.random() * 8}s`;
+      petal.style.animationDuration = `${6 + Math.random() * 6}s`;
+      petalsContainer.appendChild(petal);
+    }
+
+    // Generate Falling Hearts
+    const heartsContainer = document.getElementById('heartsContainer');
+    for (let i = 0; i < 25; i++) {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.style.left = `${Math.random() * 100}%`;
+      heart.style.backgroundColor = themeColors[Math.floor(Math.random() * themeColors.length)];
+      heart.style.animationDelay = `${Math.random() * 6}s`;
+      heart.style.animationDuration = `${5 + Math.random() * 5}s`;
+      heartsContainer.appendChild(heart);
+    }
+
+    // Direct User Interaction Handler
+    function startSurprise() {
+      const music = document.getElementById('bgMusic');
+      music.play().catch(err => console.log('Audio playback allowed:', err));
+
+      document.getElementById('scene-intro').classList.add('hidden');
+      const cakeScene = document.getElementById('scene-cake');
+      cakeScene.classList.remove('hidden');
+
+      const animatedElements = cakeScene.querySelectorAll('.paused');
+      animatedElements.forEach(el => el.classList.remove('paused'));
+    }
+
+    // Scene Navigation
+    function showGiftScene() {
+      document.getElementById('scene-cake').classList.add('hidden');
+      document.getElementById('scene-gift').classList.remove('hidden');
+    }
+
+    function openGiftBox() {
+      const giftBox = document.getElementById('giftBox');
+      giftBox.classList.add('open');
+
+      setTimeout(() => {
+        document.getElementById('scene-gift').classList.add('hidden');
+        document.getElementById('scene-memories').classList.remove('hidden');
+      }, 1000);
+    }
+
+    // Envelope & Letter Actions
+    function openLetter() {
+      const envelope = document.getElementById('envelope');
+      const letterModal = document.getElementById('letterModal');
+      
+      envelope.classList.add('open');
+      
+      setTimeout(() => {
+        letterModal.classList.add('active');
+      }, 600);
+    }
+
+    function closeLetter() {
+      const letterModal = document.getElementById('letterModal');
+      const envelope = document.getElementById('envelope');
+      
+      letterModal.classList.remove('active');
+      
+      setTimeout(() => {
+        envelope.classList.remove('open');
+      }, 400);
+    }
+  </script>
+</body>
+</html>
